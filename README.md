@@ -2,7 +2,7 @@
 
 # Olist E-Commerce Data Warehouse & AI Analytics Assistant
 
-## 🚀 [EXPLORE THE LIVE DEMO](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/)
+## [EXPLORE THE LIVE DEMO](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/)
 
 **An End-to-End Data Engineering Project**
 
@@ -71,11 +71,11 @@ An end-to-end data engineering project built on the [Olist Brazilian E-Commerce 
 
 | Area              | Tools                                                                      |
 | :---------------- | :------------------------------------------------------------------------- |
-| 🗄️ **Database**       | PostgreSQL (Docker locally, Azure Database for PostgreSQL for hosted data) |
-| ⚙️ **Pipeline**       | Python, SQL                                                                |
-| 🔌 **Backend**        | FastAPI, Uvicorn, `psycopg2` `ThreadedConnectionPool`                      |
-| 🎨 **Frontend**       | HTML, Tailwind CSS, Chart.js, vanilla JavaScript                           |
-| ☁️ **Infrastructure** | Docker, Docker Compose, Azure Container Apps, GitHub Actions, GHCR         |
+| **Database**       | PostgreSQL (Docker locally, Azure Database for PostgreSQL for hosted data) |
+| **Pipeline**       | Python, SQL                                                                |
+| **Backend**        | FastAPI, Uvicorn, `psycopg2` `ThreadedConnectionPool`                      |
+| **Frontend**       | HTML, Tailwind CSS, Chart.js, vanilla JavaScript                           |
+| **Infrastructure** | Docker, Docker Compose, Azure Container Apps, GitHub Actions, GHCR         |
 
 ## Architecture
 
@@ -87,10 +87,10 @@ Olist CSVs ──► raw ──► staging ──► warehouse (star schema) ─
 
 | Layer              | Purpose                                         |
 | :----------------- | :---------------------------------------------- |
-| 🥉 **`raw`**       | Data loaded as-is from the source files         |
-| 🥈 **`staging`**   | Typed and cleaned data                          |
-| 🥇 **`warehouse`** | Gold layer: star schema used by analytics       |
-| 🛡️ **`dq`**        | Column profiles and data quality check results  |
+| **`raw`**       | Data loaded as-is from the source files         |
+| **`staging`**   | Typed and cleaned data                          |
+| **`warehouse`** | Gold layer: star schema used by analytics       |
+| **`dq`**        | Column profiles and data quality check results  |
 
 ## Project Structure
 
@@ -188,11 +188,11 @@ python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 
 | Page                    | URL                                                                |
 | :---------------------- | :----------------------------------------------------------------- |
-| 🏠 **Landing page**       | [http://localhost:8000/](http://localhost:8000/)                   |
-| 📊 **Executive dashboard** | [http://localhost:8000/dashboard](http://localhost:8000/dashboard) |
-| 🤖 **AI assistant**       | [http://localhost:8000/chat](http://localhost:8000/chat)           |
-| 📖 **API docs**           | [http://localhost:8000/docs](http://localhost:8000/docs)           |
-| 💚 **Health check**       | [http://localhost:8000/api/health](http://localhost:8000/api/health) |
+| **Landing page**       | [http://localhost:8000/](http://localhost:8000/)                   |
+| **Executive dashboard** | [http://localhost:8000/dashboard](http://localhost:8000/dashboard) |
+| **AI assistant**       | [http://localhost:8000/chat](http://localhost:8000/chat)           |
+| **API docs**           | [http://localhost:8000/docs](http://localhost:8000/docs)           |
+| **Health check**       | [http://localhost:8000/api/health](http://localhost:8000/api/health) |
 
 ## Data
 
@@ -228,14 +228,14 @@ python scripts/run_pipeline.py --only dq               # Run a single stage
 
 | Step | Stage                | Command                                  | What it does                                                                                                      |
 | :--: | :------------------- | :--------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-|  1   | 📥 **Ingestion**     | `python ingestion/ingest_olist.py`       | Loads the 9 CSVs into `raw`                                                                                       |
-|  2   | 🔍 **Profiling**     | `python profiling/profile_raw.py`        | Writes column stats to `dq.column_profile`, 38 checks to `dq.check_results`, and `docs/profiling_report.md`       |
-|  3   | 🧹 **Staging**       | `python staging/run_staging.py`          | Builds typed, cleaned tables in `staging`                                                                         |
-|  4   | 🏗️ **Warehouse DDL** | `python warehouse/run_ddl.py`            | Creates the empty star schema (safe to re-run)                                                                    |
-|  5   | 🔄 **Warehouse ETL** | `python warehouse/run_etl.py`            | Loads dimensions and facts, then validates                                                                        |
-|  6   | 📦 **Inventory**     | `python warehouse/generate_inventory.py` | Generates synthetic `fact_inventory`                                                                              |
-|  7   | 📈 **Queries**       | `python scripts/run_queries.py`          | Runs the analytical queries                                                                                       |
-|  8   | ✅ **DQ checks**     | `python warehouse/run_dq_checks.py`      | Runs 69 Gold-layer tests and writes `docs/warehouse_dq_report.md`                                                 |
+|  1   | **Ingestion**     | `python ingestion/ingest_olist.py`       | Loads the 9 CSVs into `raw`                                                                                       |
+|  2   | **Profiling**     | `python profiling/profile_raw.py`        | Writes column stats to `dq.column_profile`, 38 checks to `dq.check_results`, and `docs/profiling_report.md`       |
+|  3   | **Staging**       | `python staging/run_staging.py`          | Builds typed, cleaned tables in `staging`                                                                         |
+|  4   | **Warehouse DDL** | `python warehouse/run_ddl.py`            | Creates the empty star schema (safe to re-run)                                                                    |
+|  5   | **Warehouse ETL** | `python warehouse/run_etl.py`            | Loads dimensions and facts, then validates                                                                        |
+|  6   | **Inventory**     | `python warehouse/generate_inventory.py` | Generates synthetic `fact_inventory`                                                                              |
+|  7   | **Queries**       | `python scripts/run_queries.py`          | Runs the analytical queries                                                                                       |
+|  8   | **DQ checks**     | `python warehouse/run_dq_checks.py`      | Runs 69 Gold-layer tests and writes `docs/warehouse_dq_report.md`                                                 |
 
 Profiling checks are grouped by uniqueness, integrity, completeness, validity, and consistency. To add one, append a tuple to `CHECKS` in `profiling/profile_raw.py`.
 
@@ -245,15 +245,15 @@ Star schema ERD and data dictionary: `docs/erd/warehouse_erd.md` (diagram: `docs
 
 | Table                | Type                    | Grain                                    | Primary key                      |
 | :------------------- | :---------------------- | :--------------------------------------- | :------------------------------- |
-| **`dim_date`**       | 🔷 Dimension            | One calendar day                         | `date_key` (YYYYMMDD)            |
-| **`dim_geography`**  | 🔷 Dimension            | One zip-code prefix                      | `geography_key`                  |
-| **`dim_customer`**   | 🔷 Dimension            | One real customer (`customer_unique_id`) | `customer_key`                   |
-| **`dim_product`**    | 🔷 Dimension            | One product                              | `product_key`                    |
-| **`dim_seller`**     | 🔷 Dimension            | One seller                               | `seller_key`                     |
-| **`fact_sales`**     | 🟧 Fact                 | One order item                           | `(order_id, order_item_id)`      |
-| **`fact_payments`**  | 🟧 Fact                 | One payment row of an order              | `(order_id, payment_sequential)` |
-| **`fact_reviews`**   | 🟧 Fact                 | One review                               | `(review_id, order_id)`          |
-| **`fact_inventory`** | 🟧 Fact *(synthetic)*   | One product per month                    | `(product_key, snapshot_date_key)` |
+| **`dim_date`**       | Dimension            | One calendar day                         | `date_key` (YYYYMMDD)            |
+| **`dim_geography`**  | Dimension            | One zip-code prefix                      | `geography_key`                  |
+| **`dim_customer`**   | Dimension            | One real customer (`customer_unique_id`) | `customer_key`                   |
+| **`dim_product`**    | Dimension            | One product                              | `product_key`                    |
+| **`dim_seller`**     | Dimension            | One seller                               | `seller_key`                     |
+| **`fact_sales`**     | Fact                 | One order item                           | `(order_id, order_item_id)`      |
+| **`fact_payments`**  | Fact                 | One payment row of an order              | `(order_id, payment_sequential)` |
+| **`fact_reviews`**   | Fact                 | One review                               | `(review_id, order_id)`          |
+| **`fact_inventory`** | Fact *(synthetic)*   | One product per month                    | `(product_key, snapshot_date_key)` |
 
 **Design Notes**
 
@@ -341,16 +341,16 @@ python scripts/run_queries.py
 
 | Category                      | What it checks                                                                    |
 | :---------------------------- | :-------------------------------------------------------------------------------- |
-| 🧮 **Reconciliation**         | Row counts and sums (`price`, `freight_value`, `payment_value`) match `staging`   |
-| 🔑 **Uniqueness**             | No duplicate primary or composite keys                                            |
-| 🔗 **Referential integrity**  | All foreign keys resolve to dimension rows                                        |
-| ❓ **Unknown members**        | No fact row unexpectedly defaults to `-1`                                         |
-| 📋 **Completeness**           | Required measures, date keys, and statuses have no unexpected `NULL`s             |
-| ✔️ **Validity**               | No negative prices, ratings outside 1–5, or delivery date paradoxes               |
-| 🔁 **Consistency**            | Quality flags align with timestamps and statuses                                  |
-| 📌 **Olist reference results** | Known baseline metrics on original records (for example, 112,101 valid sales)    |
-| 🧪 **Synthetic demo data**    | `is_synthetic` flag is consistent across sales, payments, and reviews             |
-| 📦 **Inventory (synthetic)**  | Stock continuity, movement math, and reorder levels                               |
+| **Reconciliation**         | Row counts and sums (`price`, `freight_value`, `payment_value`) match `staging`   |
+| **Uniqueness**             | No duplicate primary or composite keys                                            |
+| **Referential integrity**  | All foreign keys resolve to dimension rows                                        |
+| **Unknown members**        | No fact row unexpectedly defaults to `-1`                                         |
+| **Completeness**           | Required measures, date keys, and statuses have no unexpected `NULL`s             |
+| **Validity**               | No negative prices, ratings outside 1–5, or delivery date paradoxes               |
+| **Consistency**            | Quality flags align with timestamps and statuses                                  |
+| **Olist reference results** | Known baseline metrics on original records (for example, 112,101 valid sales)    |
+| **Synthetic demo data**    | `is_synthetic` flag is consistent across sales, payments, and reviews             |
+| **Inventory (synthetic)**  | Stock continuity, movement math, and reorder levels                               |
 
 ## Synthetic Data
 
@@ -401,9 +401,9 @@ python warehouse/generate_inventory.py
 
 | Page                | File           | Description                                      |
 | :------------------ | :------------- | :----------------------------------------------- |
-| 🏠 **Landing**      | `landing.html` | Entry point of the site, with live headline KPIs |
-| 📊 **Dashboard**    | `index.html`   | Executive dashboard                              |
-| 🤖 **Assistant**    | `chat.html`    | AI analytics assistant                           |
+| **Landing**      | `landing.html` | Entry point of the site, with live headline KPIs |
+| **Dashboard**    | `index.html`   | Executive dashboard                              |
+| **Assistant**    | `chat.html`    | AI analytics assistant                           |
 
 `enhance.js` is a shared UX layer loaded by all three pages. It wraps the existing page functions without changing markup or API logic, and every feature is guarded so a failure never breaks the page.
 
@@ -437,11 +437,11 @@ The project is deployed on Microsoft Azure and publicly accessible through the f
 
 | Component                  | Live URL                                                                                                                       |
 | :------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| 🏠 **Landing Page**        | [Open Website](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/)                                |
-| 📊 **Executive Dashboard** | [Open Dashboard](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/dashboard)                     |
-| 🤖 **AI Analytics Assistant** | [Open Assistant](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/chat)                       |
-| 📖 **API Documentation**   | [Swagger UI](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/docs)                              |
-| 💚 **API Health Check**    | [Check API Status](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/api/health)                  |
+| **Landing Page**        | [Open Website](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/)                                |
+| **Executive Dashboard** | [Open Dashboard](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/dashboard)                     |
+| **AI Analytics Assistant** | [Open Assistant](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/chat)                       |
+| **API Documentation**   | [Swagger UI](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/docs)                              |
+| **API Health Check**    | [Check API Status](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/api/health)                  |
 
 ## Deployment (Azure Container Apps)
 
@@ -451,12 +451,12 @@ The application is deployed using **Azure Container Apps**, with an existing **A
 
 | Component                   | Technology                                    |
 | :-------------------------- | :-------------------------------------------- |
-| ☁️ **Application Hosting**  | Azure Container Apps                          |
-| 📦 **Container Registry**   | GitHub Container Registry (GHCR)              |
-| 🗄️ **Database Hosting**     | Azure Database for PostgreSQL Flexible Server |
-| 🔌 **Backend**              | FastAPI + Uvicorn                             |
-| 🚪 **Container Port**       | `8080`                                        |
-| 🐘 **Database**             | PostgreSQL (`ecom`)                           |
+| **Application Hosting**  | Azure Container Apps                          |
+| **Container Registry**   | GitHub Container Registry (GHCR)              |
+| **Database Hosting**     | Azure Database for PostgreSQL Flexible Server |
+| **Backend**              | FastAPI + Uvicorn                             |
+| **Container Port**       | `8080`                                        |
+| **Database**             | PostgreSQL (`ecom`)                           |
 
 ### Docker Image
 
