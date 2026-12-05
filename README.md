@@ -1,5 +1,3 @@
-
-
 <div align="center">
 
 # Olist E-Commerce Data Warehouse & AI Analytics Assistant
