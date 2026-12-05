@@ -69,13 +69,13 @@ An end-to-end data engineering project built on the [Olist Brazilian E-Commerce 
 
 ## Tech Stack
 
-| Area | Tools |
-|---|---|
-| Database | PostgreSQL (Docker locally, Azure Database for PostgreSQL for hosted data) |
-| Pipeline | Python, SQL |
-| Backend | FastAPI, Uvicorn, `psycopg2` `ThreadedConnectionPool` |
-| Frontend | HTML, Tailwind CSS, Chart.js, vanilla JavaScript |
-| Infrastructure | Docker, Docker Compose, Azure Container Apps, GitHub Actions, GHCR |
+| Area              | Tools                                                                      |
+| :---------------- | :------------------------------------------------------------------------- |
+| 🗄️ **Database**       | PostgreSQL (Docker locally, Azure Database for PostgreSQL for hosted data) |
+| ⚙️ **Pipeline**       | Python, SQL                                                                |
+| 🔌 **Backend**        | FastAPI, Uvicorn, `psycopg2` `ThreadedConnectionPool`                      |
+| 🎨 **Frontend**       | HTML, Tailwind CSS, Chart.js, vanilla JavaScript                           |
+| ☁️ **Infrastructure** | Docker, Docker Compose, Azure Container Apps, GitHub Actions, GHCR         |
 
 ## Architecture
 
@@ -85,12 +85,12 @@ Olist CSVs ──► raw ──► staging ──► warehouse (star schema) ─
                 └──────────┴──────────────┴──► dq (quality checks & reports)
 ```
 
-| Layer | Purpose |
-|---|---|
-| `raw` | Data loaded as-is from the source files |
-| `staging` | Typed and cleaned data |
-| `warehouse` | Gold layer: star schema used by analytics |
-| `dq` | Column profiles and data quality check results |
+| Layer              | Purpose                                         |
+| :----------------- | :---------------------------------------------- |
+| 🥉 **`raw`**       | Data loaded as-is from the source files         |
+| 🥈 **`staging`**   | Typed and cleaned data                          |
+| 🥇 **`warehouse`** | Gold layer: star schema used by analytics       |
+| 🛡️ **`dq`**        | Column profiles and data quality check results  |
 
 ## Project Structure
 
@@ -144,14 +144,14 @@ cp .env.example .env     # Windows: copy .env.example .env
 
 Set the connection variables in `.env`:
 
-| Variable | Description |
-|---|---|
-| `POSTGRES_HOST` | `localhost` for Docker, or the Azure PostgreSQL server FQDN |
-| `POSTGRES_PORT` | `5432` |
-| `POSTGRES_DB` | Database name (`ecom`) |
-| `POSTGRES_USER` | Database user |
-| `POSTGRES_PASSWORD` | Database password |
-| `PGSSLMODE` | `require` for Azure, omit or `prefer` locally |
+| Variable            | Description                                                 |
+| :------------------ | :---------------------------------------------------------- |
+| `POSTGRES_HOST`     | `localhost` for Docker, or the Azure PostgreSQL server FQDN |
+| `POSTGRES_PORT`     | `5432`                                                      |
+| `POSTGRES_DB`       | Database name (`ecom`)                                      |
+| `POSTGRES_USER`     | Database user                                               |
+| `POSTGRES_PASSWORD` | Database password                                           |
+| `PGSSLMODE`         | `require` for Azure, omit or `prefer` locally               |
 
 > `.env` is local only and is never committed. Copy it from `.env.example` on every machine.
 
@@ -177,7 +177,8 @@ docker compose down -v
 
 The warehouse data is already loaded in an Azure PostgreSQL database named `ecom`. Point your `.env` at it and skip the pipeline.
 
-**Important:** Do not run Docker database initialization or rebuild steps against the hosted database unless you explicitly intend to modify it.
+> [!WARNING]
+> Do not run Docker database initialization or rebuild steps against the hosted database unless you explicitly intend to modify it.
 
 ### 4. Run the App Locally
 
@@ -185,29 +186,29 @@ The warehouse data is already loaded in an Azure PostgreSQL database named `ecom
 python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-| Page | URL |
-|---|---|
-| Landing page | [http://localhost:8000/](http://localhost:8000/) |
-| Executive dashboard | [http://localhost:8000/dashboard](http://localhost:8000/dashboard) |
-| AI assistant | [http://localhost:8000/chat](http://localhost:8000/chat) |
-| API docs | [http://localhost:8000/docs](http://localhost:8000/docs) |
-| Health check | [http://localhost:8000/api/health](http://localhost:8000/api/health) |
+| Page                    | URL                                                                |
+| :---------------------- | :----------------------------------------------------------------- |
+| 🏠 **Landing page**       | [http://localhost:8000/](http://localhost:8000/)                   |
+| 📊 **Executive dashboard** | [http://localhost:8000/dashboard](http://localhost:8000/dashboard) |
+| 🤖 **AI assistant**       | [http://localhost:8000/chat](http://localhost:8000/chat)           |
+| 📖 **API docs**           | [http://localhost:8000/docs](http://localhost:8000/docs)           |
+| 💚 **Health check**       | [http://localhost:8000/api/health](http://localhost:8000/api/health) |
 
 ## Data
 
 The CSVs are not committed. Download the Olist dataset from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place the 9 files in `data/raw/`.
 
-| Table | Expected rows |
-|---|---:|
-| customers | 99,441 |
-| geolocation | 1,000,163 |
-| order_items | 112,650 |
-| order_payments | 103,886 |
-| order_reviews | 99,224 |
-| orders | 99,441 |
-| products | 32,951 |
-| sellers | 3,095 |
-| product_category_translation | 71 |
+| Table                          | Expected rows |
+| :----------------------------- | ------------: |
+| `customers`                    |        99,441 |
+| `geolocation`                  |     1,000,163 |
+| `order_items`                  |       112,650 |
+| `order_payments`               |       103,886 |
+| `order_reviews`                |        99,224 |
+| `orders`                       |        99,441 |
+| `products`                     |        32,951 |
+| `sellers`                      |         3,095 |
+| `product_category_translation` |            71 |
 
 If your counts differ, check the CSVs before moving on.
 
@@ -225,16 +226,16 @@ python scripts/run_pipeline.py --only dq               # Run a single stage
 
 ### Run Stage by Stage
 
-| Step | Command | What it does |
-|---|---|---|
-| 1. Ingestion | `python ingestion/ingest_olist.py` | Loads the 9 CSVs into `raw` |
-| 2. Profiling | `python profiling/profile_raw.py` | Writes column stats to `dq.column_profile`, 38 checks to `dq.check_results`, and `docs/profiling_report.md` |
-| 3. Staging | `python staging/run_staging.py` | Builds typed, cleaned tables in `staging` |
-| 4. Warehouse DDL | `python warehouse/run_ddl.py` | Creates the empty star schema (safe to re-run) |
-| 5. Warehouse ETL | `python warehouse/run_etl.py` | Loads dimensions and facts, then validates |
-| 6. Inventory | `python warehouse/generate_inventory.py` | Generates synthetic `fact_inventory` |
-| 7. Queries | `python scripts/run_queries.py` | Runs the analytical queries |
-| 8. DQ checks | `python warehouse/run_dq_checks.py` | Runs 69 Gold-layer tests and writes `docs/warehouse_dq_report.md` |
+| Step | Stage                | Command                                  | What it does                                                                                                      |
+| :--: | :------------------- | :--------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+|  1   | 📥 **Ingestion**     | `python ingestion/ingest_olist.py`       | Loads the 9 CSVs into `raw`                                                                                       |
+|  2   | 🔍 **Profiling**     | `python profiling/profile_raw.py`        | Writes column stats to `dq.column_profile`, 38 checks to `dq.check_results`, and `docs/profiling_report.md`       |
+|  3   | 🧹 **Staging**       | `python staging/run_staging.py`          | Builds typed, cleaned tables in `staging`                                                                         |
+|  4   | 🏗️ **Warehouse DDL** | `python warehouse/run_ddl.py`            | Creates the empty star schema (safe to re-run)                                                                    |
+|  5   | 🔄 **Warehouse ETL** | `python warehouse/run_etl.py`            | Loads dimensions and facts, then validates                                                                        |
+|  6   | 📦 **Inventory**     | `python warehouse/generate_inventory.py` | Generates synthetic `fact_inventory`                                                                              |
+|  7   | 📈 **Queries**       | `python scripts/run_queries.py`          | Runs the analytical queries                                                                                       |
+|  8   | ✅ **DQ checks**     | `python warehouse/run_dq_checks.py`      | Runs 69 Gold-layer tests and writes `docs/warehouse_dq_report.md`                                                 |
 
 Profiling checks are grouped by uniqueness, integrity, completeness, validity, and consistency. To add one, append a tuple to `CHECKS` in `profiling/profile_raw.py`.
 
@@ -242,17 +243,17 @@ Profiling checks are grouped by uniqueness, integrity, completeness, validity, a
 
 Star schema ERD and data dictionary: `docs/erd/warehouse_erd.md` (diagram: `docs/erd/warehouse_erd.png`).
 
-| Table | Type | Grain | Primary key |
-|---|---|---|---|
-| dim_date | dimension | One calendar day | date_key (YYYYMMDD) |
-| dim_geography | dimension | One zip-code prefix | geography_key |
-| dim_customer | dimension | One real customer (`customer_unique_id`) | customer_key |
-| dim_product | dimension | One product | product_key |
-| dim_seller | dimension | One seller | seller_key |
-| fact_sales | fact | One order item | (order_id, order_item_id) |
-| fact_payments | fact | One payment row of an order | (order_id, payment_sequential) |
-| fact_reviews | fact | One review | (review_id, order_id) |
-| fact_inventory | fact (synthetic) | One product per month | (product_key, snapshot_date_key) |
+| Table                | Type                    | Grain                                    | Primary key                      |
+| :------------------- | :---------------------- | :--------------------------------------- | :------------------------------- |
+| **`dim_date`**       | 🔷 Dimension            | One calendar day                         | `date_key` (YYYYMMDD)            |
+| **`dim_geography`**  | 🔷 Dimension            | One zip-code prefix                      | `geography_key`                  |
+| **`dim_customer`**   | 🔷 Dimension            | One real customer (`customer_unique_id`) | `customer_key`                   |
+| **`dim_product`**    | 🔷 Dimension            | One product                              | `product_key`                    |
+| **`dim_seller`**     | 🔷 Dimension            | One seller                               | `seller_key`                     |
+| **`fact_sales`**     | 🟧 Fact                 | One order item                           | `(order_id, order_item_id)`      |
+| **`fact_payments`**  | 🟧 Fact                 | One payment row of an order              | `(order_id, payment_sequential)` |
+| **`fact_reviews`**   | 🟧 Fact                 | One review                               | `(review_id, order_id)`          |
+| **`fact_inventory`** | 🟧 Fact *(synthetic)*   | One product per month                    | `(product_key, snapshot_date_key)` |
 
 **Design Notes**
 
@@ -274,15 +275,15 @@ Star schema ERD and data dictionary: `docs/erd/warehouse_erd.md` (diagram: `docs
 
 Olist does not track inventory, so it is generated from actual monthly sales via `sql/warehouse/06_inventory.sql`.
 
-| Column | Meaning |
-|---|---|
-| `product_key`, `snapshot_date_key` | Keys to `dim_product` and `dim_date` (last day of the month) |
-| `opening_stock` | Stock at the start of the month |
-| `units_received` | Simulated restock shipments |
-| `units_sold` | Real valid-sale items of the product in that month |
-| `closing_stock` | `opening_stock + units_received - units_sold` |
-| `reorder_level` | Simulated reorder threshold |
-| `is_low_stock` | `closing_stock <= reorder_level` |
+| Column                             | Meaning                                                       |
+| :--------------------------------- | :------------------------------------------------------------ |
+| `product_key`, `snapshot_date_key` | Keys to `dim_product` and `dim_date` (last day of the month)  |
+| `opening_stock`                    | Stock at the start of the month                               |
+| `units_received`                   | Simulated restock shipments                                   |
+| `units_sold`                       | Real valid-sale items of the product in that month            |
+| `closing_stock`                    | `opening_stock + units_received - units_sold`                 |
+| `reorder_level`                    | Simulated reorder threshold                                   |
+| `is_low_stock`                     | `closing_stock <= reorder_level`                              |
 
 ## Analytical Queries
 
@@ -292,29 +293,41 @@ All queries live in `sql/warehouse/05_analytical_queries.sql` (Gold layer) and a
 - **Section B (6–17):** Full-timeline analytics (2016–2026, original plus demo data) for the dashboard and AI assistant.
 - **Section C (18–21):** Inventory analytics.
 
-| # | Query | Section | What it measures |
-|---:|---|:---:|---|
-| 1 | Reference: Monthly Sales Performance | A | Monthly revenue and orders |
-| 2 | Reference: Delivery Performance | A | Delivery delays, on-time rate |
-| 3 | Reference: Customer Review Analysis | A | Review score breakdown |
-| 4 | Reference: Payment Analysis | A | Payment types and volume |
-| 5 | Reference: Sales by Customer State | A | Geographic distribution |
-| 6 | Monthly Sales Performance | B | Continuous revenue and order trend |
-| 7 | Average Order Value and Monthly Growth | B | Monthly AOV and MoM growth |
-| 8 | Top 10 Product Categories | B | Revenue and market share |
-| 9 | Top 10 Products by Revenue | B | Best sellers across all years |
-| 10 | Top 10 Sellers by Revenue | B | Top merchants by sales |
-| 11 | Delivery Performance | B | Delivery speed and late rates |
-| 12 | Delivery Delay vs Customer Reviews | B | Satisfaction impact of delays |
-| 13 | Customer Review Analysis | B | Rating distribution |
-| 14 | Payment Analysis | B | Payment method shares and values |
-| 15 | Sales by Customer State | B | Geographic sales and revenue share |
-| 16 | Customer Spending & Repeat Orders | B | Retention and repeat purchases |
-| 17 | Order Status Breakdown by Month | B | Cancellation and fulfillment rates |
-| 18 | Low-Stock Products | C | SKUs at or below reorder threshold |
-| 19 | Monthly Inventory Health | C | Stock-out and low-stock rates |
-| 20 | Stock Coverage by Category | C | Months of cover per category |
-| 21 | Best-Selling Products vs Current Stock | C | Top products compared to closing stock |
+### Section A: Olist Reference Queries
+
+|  #  | Query                                | What it measures              |
+| :-: | :----------------------------------- | :---------------------------- |
+|  1  | **Reference: Monthly Sales Performance** | Monthly revenue and orders |
+|  2  | **Reference: Delivery Performance**  | Delivery delays, on-time rate |
+|  3  | **Reference: Customer Review Analysis** | Review score breakdown     |
+|  4  | **Reference: Payment Analysis**      | Payment types and volume      |
+|  5  | **Reference: Sales by Customer State** | Geographic distribution     |
+
+### Section B: Full-Timeline Analytics
+
+|  #  | Query                                    | What it measures                      |
+| :-: | :--------------------------------------- | :------------------------------------ |
+|  6  | **Monthly Sales Performance**            | Continuous revenue and order trend    |
+|  7  | **Average Order Value and Monthly Growth** | Monthly AOV and MoM growth          |
+|  8  | **Top 10 Product Categories**            | Revenue and market share              |
+|  9  | **Top 10 Products by Revenue**           | Best sellers across all years         |
+| 10  | **Top 10 Sellers by Revenue**            | Top merchants by sales                |
+| 11  | **Delivery Performance**                 | Delivery speed and late rates         |
+| 12  | **Delivery Delay vs Customer Reviews**   | Satisfaction impact of delays         |
+| 13  | **Customer Review Analysis**             | Rating distribution                   |
+| 14  | **Payment Analysis**                     | Payment method shares and values      |
+| 15  | **Sales by Customer State**              | Geographic sales and revenue share    |
+| 16  | **Customer Spending & Repeat Orders**    | Retention and repeat purchases        |
+| 17  | **Order Status Breakdown by Month**      | Cancellation and fulfillment rates    |
+
+### Section C: Inventory Analytics
+
+|  #  | Query                                    | What it measures                         |
+| :-: | :--------------------------------------- | :--------------------------------------- |
+| 18  | **Low-Stock Products**                   | SKUs at or below reorder threshold       |
+| 19  | **Monthly Inventory Health**             | Stock-out and low-stock rates            |
+| 20  | **Stock Coverage by Category**           | Months of cover per category             |
+| 21  | **Best-Selling Products vs Current Stock** | Top products compared to closing stock |
 
 Run them with:
 
@@ -326,18 +339,18 @@ python scripts/run_queries.py
 
 `python warehouse/run_dq_checks.py` runs 69 tests on the warehouse schema, logs results to `dq.warehouse_check_results`, and writes `docs/warehouse_dq_report.md`. This is independent from the validation inside `run_etl.py`.
 
-| Category | What it checks |
-|---|---|
-| Reconciliation | Row counts and sums (`price`, `freight_value`, `payment_value`) match `staging` |
-| Uniqueness | No duplicate primary or composite keys |
-| Referential integrity | All foreign keys resolve to dimension rows |
-| Unknown members | No fact row unexpectedly defaults to `-1` |
-| Completeness | Required measures, date keys, and statuses have no unexpected `NULL`s |
-| Validity | No negative prices, ratings outside 1–5, or delivery date paradoxes |
-| Consistency | Quality flags align with timestamps and statuses |
-| Olist reference results | Known baseline metrics on original records (for example, 112,101 valid sales) |
-| Synthetic demo data | `is_synthetic` flag is consistent across sales, payments, and reviews |
-| Inventory (synthetic) | Stock continuity, movement math, and reorder levels |
+| Category                      | What it checks                                                                    |
+| :---------------------------- | :-------------------------------------------------------------------------------- |
+| 🧮 **Reconciliation**         | Row counts and sums (`price`, `freight_value`, `payment_value`) match `staging`   |
+| 🔑 **Uniqueness**             | No duplicate primary or composite keys                                            |
+| 🔗 **Referential integrity**  | All foreign keys resolve to dimension rows                                        |
+| ❓ **Unknown members**        | No fact row unexpectedly defaults to `-1`                                         |
+| 📋 **Completeness**           | Required measures, date keys, and statuses have no unexpected `NULL`s             |
+| ✔️ **Validity**               | No negative prices, ratings outside 1–5, or delivery date paradoxes               |
+| 🔁 **Consistency**            | Quality flags align with timestamps and statuses                                  |
+| 📌 **Olist reference results** | Known baseline metrics on original records (for example, 112,101 valid sales)    |
+| 🧪 **Synthetic demo data**    | `is_synthetic` flag is consistent across sales, payments, and reviews             |
+| 📦 **Inventory (synthetic)**  | Stock continuity, movement math, and reorder levels                               |
 
 ## Synthetic Data
 
@@ -375,22 +388,22 @@ python warehouse/generate_inventory.py
 
 ### Endpoints
 
-| Endpoint | Description |
-|---|---|
-| `/api/analytics/dashboard` | Dashboard data. Supports `year` and `include_synthetic` |
-| `/api/analytics/kpis` | Executive KPIs. Supports `year` and `include_synthetic` |
-| `/api/health` | Database connection check |
-| `/docs` | Interactive API documentation |
+| Endpoint                   | Description                                              |
+| :------------------------- | :------------------------------------------------------- |
+| `/api/analytics/dashboard` | Dashboard data. Supports `year` and `include_synthetic`  |
+| `/api/analytics/kpis`      | Executive KPIs. Supports `year` and `include_synthetic`  |
+| `/api/health`              | Database connection check                                |
+| `/docs`                    | Interactive API documentation                            |
 
 `include_synthetic` selects the data scope: original Olist data only, or the full timeline (Olist plus synthetic data).
 
 ### Pages
 
-| Page | File | Description |
-|---|---|---|
-| Landing | `landing.html` | Entry point of the site, with live headline KPIs |
-| Dashboard | `index.html` | Executive dashboard |
-| Assistant | `chat.html` | AI analytics assistant |
+| Page                | File           | Description                                      |
+| :------------------ | :------------- | :----------------------------------------------- |
+| 🏠 **Landing**      | `landing.html` | Entry point of the site, with live headline KPIs |
+| 📊 **Dashboard**    | `index.html`   | Executive dashboard                              |
+| 🤖 **Assistant**    | `chat.html`    | AI analytics assistant                           |
 
 `enhance.js` is a shared UX layer loaded by all three pages. It wraps the existing page functions without changing markup or API logic, and every feature is guarded so a failure never breaks the page.
 
@@ -422,13 +435,13 @@ python warehouse/generate_inventory.py
 
 The project is deployed on Microsoft Azure and publicly accessible through the following links.
 
-| Component | Live URL |
-|---|---|
-| Landing Page | [Open Website](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/) |
-| Executive Dashboard | [Open Dashboard](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/dashboard) |
-| AI Analytics Assistant | [Open Assistant](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/chat) |
-| API Documentation | [Swagger UI](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/docs) |
-| API Health Check | [Check API Status](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/api/health) |
+| Component                  | Live URL                                                                                                                       |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| 🏠 **Landing Page**        | [Open Website](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/)                                |
+| 📊 **Executive Dashboard** | [Open Dashboard](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/dashboard)                     |
+| 🤖 **AI Analytics Assistant** | [Open Assistant](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/chat)                       |
+| 📖 **API Documentation**   | [Swagger UI](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/docs)                              |
+| 💚 **API Health Check**    | [Check API Status](https://ecommerce-api-v2.icycliff-7a2355f7.francecentral.azurecontainerapps.io/api/health)                  |
 
 ## Deployment (Azure Container Apps)
 
@@ -436,14 +449,14 @@ The application is deployed using **Azure Container Apps**, with an existing **A
 
 ### Cloud Infrastructure
 
-| Component | Technology |
-|---|---|
-| Application Hosting | Azure Container Apps |
-| Container Registry | GitHub Container Registry (GHCR) |
-| Database Hosting | Azure Database for PostgreSQL Flexible Server |
-| Backend | FastAPI + Uvicorn |
-| Container Port | 8080 |
-| Database | PostgreSQL (`ecom`) |
+| Component                   | Technology                                    |
+| :-------------------------- | :-------------------------------------------- |
+| ☁️ **Application Hosting**  | Azure Container Apps                          |
+| 📦 **Container Registry**   | GitHub Container Registry (GHCR)              |
+| 🗄️ **Database Hosting**     | Azure Database for PostgreSQL Flexible Server |
+| 🔌 **Backend**              | FastAPI + Uvicorn                             |
+| 🚪 **Container Port**       | `8080`                                        |
+| 🐘 **Database**             | PostgreSQL (`ecom`)                           |
 
 ### Docker Image
 
@@ -473,14 +486,14 @@ The workflow performs the following steps:
 
 The application connects to the existing Azure PostgreSQL database through environment variables configured in Azure Container Apps.
 
-| Variable | Description |
-|---|---|
-| `POSTGRES_HOST` | Azure PostgreSQL server hostname |
-| `POSTGRES_PORT` | `5432` |
-| `POSTGRES_DB` | `ecom` |
-| `POSTGRES_USER` | Database username |
-| `POSTGRES_PASSWORD` | Stored securely in Azure |
-| `PGSSLMODE` | `require` |
+| Variable            | Description                        |
+| :------------------ | :--------------------------------- |
+| `POSTGRES_HOST`     | Azure PostgreSQL server hostname   |
+| `POSTGRES_PORT`     | `5432`                             |
+| `POSTGRES_DB`       | `ecom`                             |
+| `POSTGRES_USER`     | Database username                  |
+| `POSTGRES_PASSWORD` | Stored securely in Azure           |
+| `PGSSLMODE`         | `require`                          |
 
 Database credentials are configured securely in Azure and are never committed to the repository.
 
