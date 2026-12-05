@@ -8,6 +8,10 @@
 
 **An End-to-End Data Engineering Project**
 
+<br>
+
+<img src="https://raw.githubusercontent.com/nhahub/NHA-5-022/main/docs/10_Project_Infographic.png" alt="Project Infographic" width="900">
+
 </div>
 
 An end-to-end data engineering project built on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). It ingests raw CSVs, cleans them, models them as a star schema in PostgreSQL, validates data quality at every layer, and serves the results through a FastAPI backend with an executive dashboard and an AI analytics assistant.
